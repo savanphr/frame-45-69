@@ -472,7 +472,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between text-xs">
                 <label for="font-size-slider" class="text-zinc-300 font-medium">Taille du texte</label>
-                <span id="font-size-value" class="font-mono text-zinc-400">16 px</span>
+                <span id="font-size-value" class="font-mono text-zinc-400">20 px</span>
               </div>
               <input id="font-size-slider" type="range" min="8" max="42" step="1" value="16" class="w-full cursor-pointer">
             </div>
@@ -1124,7 +1124,7 @@
 
       colorPicker.addEventListener('input', (e) => {
         state.color = e.target.value;
-        colorHex.textContent = e.target.value.toUpperCase();
+        colorHex.textContent = state.color.toUpperCase();
         updatePreviewText();
       });
 
@@ -1141,27 +1141,55 @@
         });
       });
 
-      // Export PNG 300 DPI
+      // Export PNG 300 DPI (via menu Partage iOS -> Photos sur mobile, téléchargement sur ordinateur)
       btnExport.addEventListener('click', async () => {
         if (document.fonts && document.fonts.ready) {
           await document.fonts.ready;
         }
         const mm = getDimensionsMM();
         const canvas = renderHighResCanvas();
-        canvas.toBlob((blob) => {
-          if (!blob) {
-            showToast('Erreur lors de la génération du PNG.');
-            return;
-          }
+        const fileName = `cadre-${mm.width}x${mm.totalHeight}mm-300dpi.png`;
+
+        const triggerDownload = (blob) => {
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `cadre-${mm.width}x${mm.totalHeight}mm-300dpi.png`;
+          a.download = fileName;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
           showToast(`Exporté en ${canvas.width} × ${canvas.height} px (300 DPI).`);
+        };
+
+        canvas.toBlob(async (blob) => {
+          if (!blob) {
+            showToast('Erreur lors de la génération du PNG.');
+            return;
+          }
+
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          const isMobile = isIOS || /Android/i.test(navigator.userAgent);
+
+          if (isMobile && navigator.share && navigator.canShare) {
+            try {
+              const file = new File([blob], fileName, { type: 'image/png' });
+              if (navigator.canShare({ files: [file] })) {
+                await navigator.share({
+                  files: [file],
+                  title: `Cadre ${mm.width} × ${mm.totalHeight} mm`
+                });
+                return;
+              }
+            } catch (err) {
+              if (err && err.name === 'AbortError') {
+                return;
+              }
+            }
+          }
+
+          triggerDownload(blob);
         }, 'image/png');
       });
 
