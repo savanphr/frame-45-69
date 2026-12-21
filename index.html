@@ -283,12 +283,12 @@
               <!-- Infobulle discrète de recadrage au survol quand une image est présente -->
               <div
                 id="drag-hint"
-                class="hidden group-hover:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-medium absolute bottom-2 left-1/2 -translate-x-1/2 pointer-events-none backdrop-blur-sm"
+                class="hidden group-hover:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-medium absolute bottom-2 left-1/2 -translate-x-1/2 pointer-events-none backdrop-blur-sm whitespace-nowrap"
               >
-                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>
                 </svg>
-                Glisser pour recadrer
+                Glisser • Molette / Pincer pour zoomer
               </div>
             </div>
 
@@ -358,7 +358,7 @@
 
         <!-- 2. Image & Recadrage -->
         <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 space-y-4">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               2. Photo & recadrage
             </h2>
@@ -367,7 +367,7 @@
               type="button"
               class="text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
             >
-              Recentrer l'image
+              Réinitialiser le recadrage
             </button>
           </div>
 
@@ -403,11 +403,25 @@
           <div class="space-y-2 pt-1">
             <div class="flex items-center justify-between text-xs">
               <label for="zoom-slider" class="text-zinc-300 font-medium">Zoom de l'image</label>
-              <span id="zoom-value" class="font-mono text-zinc-400">100%</span>
+              <span id="zoom-value" class="font-mono text-zinc-200 font-medium">100%</span>
             </div>
-            <input id="zoom-slider" type="range" min="100" max="400" step="1" value="100" class="w-full cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <button
+                id="btn-zoom-out"
+                type="button"
+                aria-label="Dézoomer"
+                class="w-9 h-9 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-semibold text-base flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
+              >−</button>
+              <input id="zoom-slider" type="range" min="100" max="400" step="1" value="100" class="w-full cursor-pointer">
+              <button
+                id="btn-zoom-in"
+                type="button"
+                aria-label="Zoomer"
+                class="w-9 h-9 rounded-xl bg-zinc-950 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 font-semibold text-base flex items-center justify-center transition-colors shrink-0 cursor-pointer active:scale-95"
+              >+</button>
+            </div>
             <p class="text-[11px] text-zinc-500">
-              Astuce : glissez directement la photo dans l'aperçu (souris ou doigt) pour ajuster le cadrage.
+              Astuce : utilisez la molette, pincez à deux doigts sur mobile ou glissez la photo pour ajuster le cadrage.
             </p>
           </div>
         </div>
@@ -458,7 +472,7 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between text-xs">
                 <label for="font-size-slider" class="text-zinc-300 font-medium">Taille du texte</label>
-                <span id="font-size-value" class="font-mono text-zinc-400">20 px</span>
+                <span id="font-size-value" class="font-mono text-zinc-400">16 px</span>
               </div>
               <input id="font-size-slider" type="range" min="8" max="42" step="1" value="16" class="w-full cursor-pointer">
             </div>
@@ -612,7 +626,8 @@
 
       const zoomSlider = document.getElementById('zoom-slider');
       const zoomValue = document.getElementById('zoom-value');
-
+      const btnZoomOut = document.getElementById('btn-zoom-out');
+      const btnZoomIn = document.getElementById('btn-zoom-in');
       const textInput = document.getElementById('text-input');
       const fontSelect = document.getElementById('font-select');
       const colorPicker = document.getElementById('color-picker');
@@ -629,18 +644,18 @@
       const toastEl = document.getElementById('toast');
 
       // ============================================================
-      // UTILITAIRES
+      // UTILITAIRES & CALCULS DE DIMENSIONS
       // ============================================================
       let toastTimer = null;
       function showToast(message) {
         toastEl.textContent = message;
-        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
         toastEl.classList.add('opacity-100', 'translate-y-0');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
           toastEl.classList.remove('opacity-100', 'translate-y-0');
-          toastEl.classList.add('opacity-0', 'translate-y-2');
-        }, 2400);
+        }, 2600);
       }
 
       function getDimensionsMM() {
@@ -660,14 +675,13 @@
           totalHeight: mm.totalHeight * scale,
           imgHeight: mm.imgHeight * scale,
           bandHeight: mm.bandHeight * scale,
-          scale
+          radius: state.cornerRadiusMM * scale
         };
       }
 
-      // Calcul de la taille de base ("object-fit: cover") de l'image dans la zone aperçu
-      function getCoverMetrics(imgW, imgH, boxW, boxH, zoom) {
+      function getCoverMetrics(natW, natH, boxW, boxH, zoom) {
+        const imgRatio = natW / natH;
         const boxRatio = boxW / boxH;
-        const imgRatio = imgW / imgH;
         let baseW, baseH;
         if (imgRatio > boxRatio) {
           baseH = boxH;
@@ -682,62 +696,34 @@
         };
       }
 
-      // Limiter le déplacement pour ne pas créer de bord blanc involontaire
-      function clampOffsets() {
-        if (!state.imageEl) {
-          state.offsetX = 0;
-          state.offsetY = 0;
-          return;
-        }
-        const px = getPreviewDimensionsPX();
-        const { drawW, drawH } = getCoverMetrics(
-          state.imageEl.naturalWidth,
-          state.imageEl.naturalHeight,
-          px.width,
-          px.imgHeight,
-          state.zoom
-        );
-        const maxX = Math.max(0, (drawW - px.width) / 2);
-        const maxY = Math.max(0, (drawH - px.imgHeight) / 2);
-        state.offsetX = Math.min(maxX, Math.max(-maxX, state.offsetX));
-        state.offsetY = Math.min(maxY, Math.max(-maxY, state.offsetY));
-      }
-
-      // ============================================================
-      // MISE À JOUR DE L'APERÇU
-      // ============================================================
       function updatePreviewLayout() {
         const mm = getDimensionsMM();
         const px = getPreviewDimensionsPX();
 
         frameWrapper.style.width = `${px.width}px`;
         frameWrapper.style.height = `${px.totalHeight}px`;
-        frameWrapper.style.borderRadius = `${state.cornerRadiusMM * px.scale}px`;
+        frameWrapper.style.borderRadius = `${px.radius}px`;
         bandeauZone.style.height = `${px.bandHeight}px`;
 
-        // Mise à jour des cotes
-        guideWidth.style.width = `${px.width}px`;
+        const outW = Math.round(mm.width * MM_TO_PX_300);
+        const outH = Math.round(mm.totalHeight * MM_TO_PX_300);
+        badgeDimensions.textContent = `Total : ${mm.width} × ${mm.totalHeight} mm (image ${mm.width} × ${mm.imgHeight} mm)`;
+        exportInfo.textContent = `Résolution de sortie : ${outW} × ${outH} px (${mm.width} × ${mm.totalHeight} mm à 300 DPI)`;
+
+        labelHeightTotal.textContent = `${mm.totalHeight} mm`;
+        labelPartImg.textContent = `${mm.imgHeight} mm`;
+        mobileTotalH.textContent = String(mm.totalHeight);
+        mobileImgH.textContent = String(mm.imgHeight);
+
         guideHeightTotal.style.height = `${px.totalHeight}px`;
         guideHeightParts.style.height = `${px.totalHeight}px`;
         guidePartImg.style.height = `${px.imgHeight}px`;
         guidePartBand.style.height = `${px.bandHeight}px`;
 
-        labelHeightTotal.textContent = `${mm.totalHeight} mm`;
-        labelPartImg.textContent = `${mm.imgHeight} mm`;
-        mobileTotalH.textContent = `${mm.totalHeight}`;
-        mobileImgH.textContent = `${mm.imgHeight}`;
-
-        badgeDimensions.textContent = `Total : 45 × ${mm.totalHeight} mm (image 45 × ${mm.imgHeight} mm)`;
-
-        const outW = Math.round(mm.width * MM_TO_PX_300);
-        const outH = Math.round(mm.totalHeight * MM_TO_PX_300);
-        exportInfo.textContent = `Résolution de sortie : ${outW} × ${outH} px (${mm.width} × ${mm.totalHeight} mm à 300 DPI)`;
-
-        // Visibilité des cotes
-        const guidesOpacity = state.showGuides ? '1' : '0';
-        guideWidth.style.opacity = guidesOpacity;
-        guideHeightTotal.style.opacity = guidesOpacity;
-        guideHeightParts.style.opacity = guidesOpacity;
+        const opacity = state.showGuides ? '1' : '0';
+        guideWidth.style.opacity = opacity;
+        guideHeightTotal.style.opacity = opacity;
+        guideHeightParts.style.opacity = opacity;
 
         updatePreviewImage();
       }
@@ -747,9 +733,11 @@
           previewImg.classList.add('hidden');
           emptyState.classList.remove('hidden');
           dragHint.classList.add('hidden');
+          imageZone.classList.add('cursor-pointer');
+          imageZone.classList.remove('cursor-grab');
           return;
         }
-        clampOffsets();
+
         const px = getPreviewDimensionsPX();
         const { drawW, drawH } = getCoverMetrics(
           state.imageEl.naturalWidth,
@@ -759,22 +747,26 @@
           state.zoom
         );
 
-        previewImg.classList.remove('hidden');
-        emptyState.classList.add('hidden');
-        dragHint.classList.remove('hidden');
+        const left = (px.width - drawW) / 2 + state.offsetX;
+        const top = (px.imgHeight - drawH) / 2 + state.offsetY;
 
         previewImg.style.width = `${drawW}px`;
         previewImg.style.height = `${drawH}px`;
-        previewImg.style.left = `${(px.width - drawW) / 2 + state.offsetX}px`;
-        previewImg.style.top = `${(px.imgHeight - drawH) / 2 + state.offsetY}px`;
+        previewImg.style.left = `${left}px`;
+        previewImg.style.top = `${top}px`;
+        previewImg.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        dragHint.classList.remove('hidden');
+        imageZone.classList.remove('cursor-pointer');
+        imageZone.classList.add('cursor-grab');
       }
 
       function updatePreviewText() {
         previewText.textContent = state.text;
         previewText.style.fontFamily = FONT_MAP[state.fontKey].css;
         previewText.style.fontSize = `${state.fontSize}px`;
-        previewText.style.textAlign = state.align;
         previewText.style.color = state.color;
+        previewText.style.textAlign = state.align;
 
         alignBtns.forEach((btn) => {
           if (btn.dataset.align === state.align) {
@@ -787,12 +779,9 @@
         });
       }
 
-      // ============================================================
-      // CHARGEMENT D'IMAGE (Bouton + Drag & Drop)
-      // ============================================================
       function handleFile(file) {
         if (!file || !file.type.startsWith('image/')) {
-          showToast('Veuillez sélectionner un fichier image valide.');
+          showToast('Veuillez sélectionner une image valide (JPG, PNG, WebP).');
           return;
         }
         const reader = new FileReader();
@@ -805,31 +794,131 @@
             state.zoom = 1;
             state.offsetX = 0;
             state.offsetY = 0;
-
-            previewImg.src = state.imageSrc;
             zoomSlider.value = '100';
             zoomValue.textContent = '100%';
+            previewImg.src = e.target.result;
             fileNameLabel.textContent = file.name;
-
             updatePreviewImage();
-            showToast('Image chargée avec succès.');
+            showToast('Image importée avec succès.');
+          };
+          img.onerror = () => {
+            showToast('Impossible de charger cette image.');
           };
           img.src = e.target.result;
         };
         reader.readAsDataURL(file);
       }
 
+      // Bouton d'importation & clic sur la zone de dépôt
       btnUpload.addEventListener('click', (e) => {
         e.stopPropagation();
         fileInput.click();
       });
+      dropzone.addEventListener('click', () => {
+        fileInput.click();
+      });
 
-      dropzone.addEventListener('click', () => fileInput.click());
+      // ============================================================
+      // RECADRAGE PAR GLISSEMENT & ZOOM (Souris, Molette & Tactile)
+      // ============================================================
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startOffsetX = 0;
+      let startOffsetY = 0;
 
-      imageZone.addEventListener('click', (e) => {
-        // Évite le double déclenchement si le clic vient déjà du <label for="file-input">
-        if (!state.imageEl && !e.target.closest('label[for="file-input"]')) {
-          fileInput.click();
+      // État pour le zoom par pincement à deux doigts (pinch-to-zoom)
+      let isPinching = false;
+      let initialPinchDist = 0;
+      let initialPinchZoom = 1;
+
+      function setZoomPercent(percent) {
+        const clamped = Math.min(400, Math.max(100, Math.round(percent)));
+        state.zoom = clamped / 100;
+        zoomSlider.value = String(clamped);
+        zoomValue.textContent = `${clamped}%`;
+        updatePreviewImage();
+      }
+
+      function getTouchDistance(t1, t2) {
+        const dx = t2.clientX - t1.clientX;
+        const dy = t2.clientY - t1.clientY;
+        return Math.hypot(dx, dy);
+      }
+
+      function startDrag(clientX, clientY) {
+        if (!state.imageEl) return;
+        isDragging = true;
+        startX = clientX;
+        startY = clientY;
+        startOffsetX = state.offsetX;
+        startOffsetY = state.offsetY;
+      }
+
+      function moveDrag(clientX, clientY) {
+        if (!isDragging || !state.imageEl) return;
+        state.offsetX = startOffsetX + (clientX - startX);
+        state.offsetY = startOffsetY + (clientY - startY);
+        updatePreviewImage();
+      }
+
+      function endDrag() {
+        isDragging = false;
+      }
+
+      // Glissement à la souris
+      imageZone.addEventListener('mousedown', (e) => {
+        if (!state.imageEl) return;
+        e.preventDefault();
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      // Zoom fluide à la molette de la souris sur la zone photo
+      imageZone.addEventListener('wheel', (e) => {
+        if (!state.imageEl) return;
+        e.preventDefault();
+        const currentPercent = state.zoom * 100;
+        const delta = e.deltaY < 0 ? 10 : -10;
+        setZoomPercent(currentPercent + delta);
+      }, { passive: false });
+
+      // Tactile : glissement à 1 doigt & pinch-to-zoom à 2 doigts
+      imageZone.addEventListener('touchstart', (e) => {
+        if (!state.imageEl) return;
+        if (e.touches.length === 2) {
+          isDragging = false;
+          isPinching = true;
+          initialPinchDist = getTouchDistance(e.touches[0], e.touches[1]);
+          initialPinchZoom = state.zoom;
+        } else if (e.touches.length === 1) {
+          isPinching = false;
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!state.imageEl) return;
+        if (isPinching && e.touches.length === 2) {
+          e.preventDefault();
+          const currentDist = getTouchDistance(e.touches[0], e.touches[1]);
+          if (initialPinchDist > 0) {
+            const scale = currentDist / initialPinchDist;
+            setZoomPercent(initialPinchZoom * scale * 100);
+          }
+        } else if (isDragging && e.touches.length === 1) {
+          e.preventDefault();
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+
+      window.addEventListener('touchend', (e) => {
+        if (e.touches.length < 2) {
+          isPinching = false;
+        }
+        if (e.touches.length === 0) {
+          endDrag();
         }
       });
 
@@ -856,55 +945,6 @@
           }
         });
       });
-
-      // ============================================================
-      // RECADRAGE PAR GLISSEMENT (Souris & Tactile)
-      // ============================================================
-      let isDragging = false;
-      let startX = 0;
-      let startY = 0;
-      let startOffsetX = 0;
-      let startOffsetY = 0;
-
-      function startDrag(clientX, clientY) {
-        if (!state.imageEl) return;
-        isDragging = true;
-        startX = clientX;
-        startY = clientY;
-        startOffsetX = state.offsetX;
-        startOffsetY = state.offsetY;
-      }
-
-      function moveDrag(clientX, clientY) {
-        if (!isDragging || !state.imageEl) return;
-        state.offsetX = startOffsetX + (clientX - startX);
-        state.offsetY = startOffsetY + (clientY - startY);
-        updatePreviewImage();
-      }
-
-      function endDrag() {
-        isDragging = false;
-      }
-
-      imageZone.addEventListener('mousedown', (e) => {
-        e.preventDefault();
-        startDrag(e.clientX, e.clientY);
-      });
-      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
-      window.addEventListener('mouseup', endDrag);
-
-      imageZone.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 1 && state.imageEl) {
-          startDrag(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: true });
-      window.addEventListener('touchmove', (e) => {
-        if (isDragging && e.touches.length === 1) {
-          e.preventDefault();
-          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
-        }
-      }, { passive: false });
-      window.addEventListener('touchend', endDrag);
 
       // ============================================================
       // RENDU HAUTE RÉSOLUTION 300 DPI SUR CANVAS
@@ -1054,15 +1094,22 @@
       });
 
       zoomSlider.addEventListener('input', (e) => {
-        state.zoom = parseInt(e.target.value, 10) / 100;
-        zoomValue.textContent = `${e.target.value}%`;
-        updatePreviewImage();
+        setZoomPercent(parseInt(e.target.value, 10));
+      });
+
+      btnZoomOut.addEventListener('click', () => {
+        setZoomPercent(state.zoom * 100 - 10);
+      });
+
+      btnZoomIn.addEventListener('click', () => {
+        setZoomPercent(state.zoom * 100 + 10);
       });
 
       btnCenterImg.addEventListener('click', () => {
         state.offsetX = 0;
         state.offsetY = 0;
-        updatePreviewImage();
+        setZoomPercent(100);
+        showToast('Recadrage réinitialisé.');
       });
 
       textInput.addEventListener('input', (e) => {
