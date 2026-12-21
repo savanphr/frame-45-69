@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Studio Cadre 45 × 69 mm</title>
+
+  <!-- Configuration PWA / Écran d'accueil (iOS & Android) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cadre 45×69">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#18181b">
+
+  <!-- Icône SVG minimaliste (cadre arrondi 45×69 avec bandeau blanc en bas) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2318181b'/%3E%3Crect x='46' y='21' width='88' height='138' rx='10' fill='%23ffffff'/%3E%3Crect x='50' y='25' width='80' height='94' rx='7' fill='%2327272a'/%3E%3Ccircle cx='72' cy='54' r='8' fill='%23a1a1aa'/%3E%3Cpath d='M50 105l22-22 18 16 14-12 26 22v10H50z' fill='%2371717a'/%3E%3Crect x='66' y='133' width='48' height='6' rx='3' fill='%2318181b'/%3E%3Crect x='76' y='144' width='28' height='5' rx='2.5' fill='%23a1a1aa'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%2318181b'/%3E%3Crect x='46' y='21' width='88' height='138' rx='10' fill='%23ffffff'/%3E%3Crect x='50' y='25' width='80' height='94' rx='7' fill='%2327272a'/%3E%3Ccircle cx='72' cy='54' r='8' fill='%23a1a1aa'/%3E%3Cpath d='M50 105l22-22 18 16 14-12 26 22v10H50z' fill='%2371717a'/%3E%3Crect x='66' y='133' width='48' height='6' rx='3' fill='%2318181b'/%3E%3Crect x='76' y='144' width='28' height='5' rx='2.5' fill='%23a1a1aa'/%3E%3C/svg%3E">
+
+  <!-- Manifeste Web App intégré (data-URI) -->
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Cadre%20Photo%2045%C3%9769%20mm%22%2C%22short_name%22%3A%22Cadre%2045%C3%9769%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%2318181b%22%2C%22theme_color%22%3A%22%2318181b%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520180%2520180'%253E%253Crect%2520width%3D'180'%2520height%3D'180'%2520rx%3D'38'%2520fill%3D'%252318181b'%2F%253E%253Crect%2520x%3D'46'%2520y%3D'21'%2520width%3D'88'%2520height%3D'138'%2520rx%3D'10'%2520fill%3D'%2523ffffff'%2F%253E%253Crect%2520x%3D'50'%2520y%3D'25'%2520width%3D'80'%2520height%3D'94'%2520rx%3D'7'%2520fill%3D'%252327272a'%2F%253E%253Ccircle%2520cx%3D'72'%2520cy%3D'54'%2520r%3D'8'%2520fill%3D'%2523a1a1aa'%2F%253E%253Cpath%2520d%3D'M50%2520105l22-22%252018%252016%252014-12%252026%252022v10H50z'%2520fill%3D'%252371717a'%2F%253E%253Crect%2520x%3D'66'%2520y%3D'133'%2520width%3D'48'%2520height%3D'6'%2520rx%3D'3'%2520fill%3D'%252318181b'%2F%253E%253Crect%2520x%3D'76'%2520y%3D'144'%2520width%3D'28'%2520height%3D'5'%2520rx%3D'2.5'%2520fill%3D'%2523a1a1aa'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+            script: ['Caveat', 'cursive'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Styles personnalisés pour les curseurs (sliders) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #27272a;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f4f4f5;
+      border: 2px solid #09090b;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      transition: transform 0.12s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #f4f4f5;
+      border: 2px solid #09090b;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Empêcher la sélection accidentelle lors du glissement de l'image */
+    .no-select {
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    /* Lignes de cote discrètes */
+    .dim-line-h {
+      height: 1px;
+      background: rgba(161, 161, 170, 0.45);
+      position: relative;
+    }
+    .dim-line-h::before,
+    .dim-line-h::after {
+      content: '';
+      position: absolute;
+      top: -4px;
+      width: 1px;
+      height: 9px;
+      background: rgba(161, 161, 170, 0.6);
+    }
+    .dim-line-h::before { left: 0; }
+    .dim-line-h::after { right: 0; }
+
+    .dim-line-v {
+      width: 1px;
+      background: rgba(161, 161, 170, 0.45);
+      position: relative;
+    }
+    .dim-line-v::before,
+    .dim-line-v::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      height: 1px;
+      width: 9px;
+      background: rgba(161, 161, 170, 0.6);
+    }
+    .dim-line-v::before { top: 0; }
+    .dim-line-v::after { bottom: 0; }
+
+    /* Fond subtil de la zone d'aperçu */
+    .preview-grid {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Respect des zones sûres (encoche iPhone / barre d'accueil en mode autonome) */
+    .safe-top {
+      padding-top: env(safe-area-inset-top);
+    }
+    .safe-bottom {
+      padding-bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    }
+
+    /* Impression exacte à l'échelle 1:1 en millimètres */
+    #print-container {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        margin: 0;
+        size: auto;
+      }
+      html, body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        width: 100%;
+        height: 100%;
+      }
+      #app-ui {
+        display: none !important;
+      }
+      #print-container {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100vw;
+        height: 100vh;
+        background: #ffffff !important;
+      }
+      #print-image {
+        display: block;
+        width: 45mm;
+        height: 69mm;
+        object-fit: fill;
+        box-shadow: none;
+        outline: 0.15mm solid #d4d4d8;
+      }
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Interface principale (masquée à l'impression) -->
+  <div id="app-ui" class="flex flex-col min-h-screen">
+
+    <!-- Barre d'en-tête minimaliste -->
+    <header class="border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md sticky top-0 z-30 safe-top">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-zinc-900 border border-zinc-700/80 flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-zinc-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2.5" width="14" height="19" rx="1.5"/>
+              <line x1="5" y1="15.2" x2="19" y2="15.2"/>
+              <circle cx="9.5" cy="7.5" r="1.2"/>
+              <path d="M5 13l4-3.5 3.5 3 2.5-2 4 3.5"/>
+            </svg>
+          </div>
+          <div class="truncate">
+            <h1 class="text-base sm:text-lg font-semibold tracking-tight text-zinc-50 leading-tight truncate">
+              Studio Cadre 45 × 69 mm
+            </h1>
+            <p class="text-xs text-zinc-400 truncate">
+              Bandeau blanc 20 mm • Export 300 DPI • Impression 1:1
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="btn-reset-top"
+          type="button"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium text-zinc-300 hover:text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors cursor-pointer shrink-0"
+          title="Réinitialiser tous les réglages"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+            <path d="M3 3v5h5"/>
+          </svg>
+          <span class="hidden sm:inline">Réinitialiser</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Contenu principal responsive : empilé sur mobile/tablette, côte à côte sur grand écran -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 lg:py-8 safe-bottom grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- COLONNE APERÇU (prioritaire visuellement) -->
+      <section class="lg:col-span-7 flex flex-col items-center justify-center bg-zinc-900/50 border border-zinc-800/80 rounded-3xl p-6 sm:p-10 preview-grid relative lg:sticky lg:top-24 min-h-[460px] sm:min-h-[580px]">
+
+        <!-- En-tête discret de l'aperçu -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs text-zinc-300">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            <span id="badge-dimensions">Total : 45 × 69 mm (image 45 × 49 mm)</span>
+          </div>
+
+          <label class="inline-flex items-center gap-2 text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">
+            <input id="toggle-guides" type="checkbox" checked class="w-4 h-4 rounded border-zinc-700 bg-zinc-900 accent-zinc-200 cursor-pointer">
+            <span>Afficher les cotes (mm)</span>
+          </label>
+        </div>
+
+        <!-- Scène du cadre avec indicateurs de dimensions en mm -->
+        <div class="relative flex items-center justify-center py-6 px-8 sm:px-14 w-full">
+
+          <!-- Cote largeur en haut (45 mm) -->
+          <div id="guide-width" class="absolute top-0 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 transition-opacity duration-200" style="width: 240px;">
+            <span class="text-[11px] font-mono text-zinc-400 tracking-wide">45 mm</span>
+            <div class="dim-line-h w-full"></div>
+          </div>
+
+          <!-- Cote hauteur totale à gauche (69 mm ou 92 mm) -->
+          <div id="guide-height-total" class="hidden sm:flex absolute items-center gap-2 transition-opacity duration-200" style="left: 16px;">
+            <span id="label-height-total" class="text-[11px] font-mono text-zinc-400 -rotate-90 whitespace-nowrap">69 mm</span>
+            <div class="dim-line-v h-full"></div>
+          </div>
+
+          <!-- Cadre photo interactif (proportions exactes pilotées par JS) -->
+          <div
+            id="frame-wrapper"
+            class="relative bg-white shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/15 overflow-hidden flex flex-col transition-[height] duration-200"
+            style="width: 240px; height: 368px; border-radius: 16px;"
+          >
+            <!-- Zone image (45 x 49 mm) cliquable, draggable et zoomable -->
+            <div
+              id="image-zone"
+              class="relative w-full flex-1 bg-zinc-100 overflow-hidden flex items-center justify-center group cursor-pointer no-select"
+            >
+              <!-- Image chargée -->
+              <img
+                id="preview-img"
+                src=""
+                alt="Aperçu photo"
+                draggable="false"
+                class="hidden max-w-none max-h-none absolute pointer-events-none select-none will-change-transform"
+              />
+
+              <!-- État vide / zone de dépôt directe (cliquable via label) -->
+              <label
+                id="empty-state"
+                for="file-input"
+                class="flex flex-col items-center justify-center text-center px-5 py-4 text-zinc-500 w-full h-full cursor-pointer"
+              >
+                <svg class="w-9 h-9 mb-2.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="3"/>
+                  <circle cx="8.5" cy="8.5" r="1.5"/>
+                  <path d="M21 15l-5-5L5 21"/>
+                </svg>
+                <p class="text-xs font-medium text-zinc-700 leading-snug">Déposez une image ici</p>
+                <p class="text-[11px] text-zinc-400 mt-1">ou cliquez pour parcourir</p>
+              </label>
+
+              <!-- Infobulle discrète de recadrage au survol quand une image est présente -->
+              <div
+                id="drag-hint"
+                class="hidden group-hover:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/65 text-white text-[10px] font-medium absolute bottom-2 left-1/2 -translate-x-1/2 pointer-events-none backdrop-blur-sm"
+              >
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M5 9l-3 3 3 3M9 5l3-3 3 3M15 19l-3 3-3-3M19 9l3 3-3 3M2 12h20M12 2v20"/>
+                </svg>
+                Glisser pour recadrer
+              </div>
+            </div>
+
+            <!-- Bandeau blanc intérieur en bas (20 mm exacts en proportion) -->
+            <div
+              id="bandeau-zone"
+              class="w-full bg-white shrink-0 flex items-center overflow-hidden px-3 py-2 border-t border-zinc-200/70"
+              style="height: 106.67px;"
+            >
+              <div
+                id="preview-text"
+                class="w-full whitespace-pre-wrap break-words leading-tight text-center font-sans"
+                style="color: #18181b; font-size: 16px;"
+              >Souvenir précieux</div>
+            </div>
+          </div>
+
+          <!-- Cotes détaillées à droite (image mm + bandeau 20 mm) -->
+          <div id="guide-height-parts" class="hidden sm:flex flex-col absolute transition-opacity duration-200" style="right: 16px;">
+            <div id="guide-part-img" class="flex items-center gap-2 relative">
+              <div class="dim-line-v h-full"></div>
+              <span id="label-part-img" class="text-[11px] font-mono text-zinc-400 whitespace-nowrap">49 mm</span>
+            </div>
+            <div id="guide-part-band" class="flex items-center gap-2 relative">
+              <div class="dim-line-v h-full"></div>
+              <span class="text-[11px] font-mono text-zinc-300 font-medium whitespace-nowrap">20 mm</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rappel mobile compact des cotes -->
+        <p id="mobile-dims-note" class="sm:hidden text-[11px] font-mono text-zinc-400 mt-1 text-center">
+          45 mm (L) × <span id="mobile-total-h">69</span> mm (H) • Image <span id="mobile-img-h">49</span> mm + Bandeau 20 mm
+        </p>
+
+        <!-- Astuce tactile discrète -->
+        <p class="text-[11px] text-zinc-500 mt-4 text-center max-w-md">
+          Les cotes et le cadre sont affichés à l'écran uniquement pour vous guider. Ils sont automatiquement exclus du PNG 300 DPI et de l'impression 1:1.
+        </p>
+      </section>
+
+      <!-- COLONNE CONTRÔLES -->
+      <section class="lg:col-span-5 flex flex-col gap-5">
+
+        <!-- 1. Format fixe & coins arrondis -->
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+            1. Format fixe (45 × 69 mm) & coins
+          </h2>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/90 text-xs">
+            <div class="flex items-center gap-2 text-zinc-200 font-medium">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              <span>Cadre total verrouillé : 45 × 69 mm</span>
+            </div>
+            <span class="text-zinc-400 font-mono text-[11px]">Image 45×49 + Bandeau 20 mm</span>
+          </div>
+
+          <!-- Réglage du rayon des coins arrondis -->
+          <div class="space-y-2 pt-4 mt-4 border-t border-zinc-800/80">
+            <div class="flex items-center justify-between text-xs">
+              <label for="radius-slider" class="text-zinc-300 font-medium">Arrondi des 4 coins</label>
+              <span id="radius-value" class="font-mono text-zinc-400">3.0 mm</span>
+            </div>
+            <input id="radius-slider" type="range" min="0" max="8" step="0.5" value="3" class="w-full cursor-pointer">
+          </div>
+        </div>
+
+        <!-- 2. Image & Recadrage -->
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              2. Photo & recadrage
+            </h2>
+            <button
+              id="btn-center-img"
+              type="button"
+              class="text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
+            >
+              Recentrer l'image
+            </button>
+          </div>
+
+          <!-- Zone Glisser-Déposer + Bouton -->
+          <div
+            id="dropzone"
+            class="border border-dashed border-zinc-700 hover:border-zinc-500 rounded-xl p-4 bg-zinc-950/60 transition-colors flex flex-col sm:flex-row items-center justify-between gap-3 cursor-pointer"
+          >
+            <div class="flex items-center gap-3 text-center sm:text-left">
+              <div class="w-10 h-10 rounded-lg bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-zinc-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p id="file-name" class="text-sm font-medium text-zinc-100 truncate">Importer une image</p>
+                <p class="text-xs text-zinc-400">Glisser-déposer • JPG, PNG, WebP</p>
+              </div>
+            </div>
+            <button
+              id="btn-upload"
+              type="button"
+              class="px-3.5 py-2 rounded-lg bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold transition-colors shrink-0 cursor-pointer"
+            >
+              Choisir
+            </button>
+            <input id="file-input" type="file" accept="image/*" class="hidden">
+          </div>
+
+          <!-- Contrôle du zoom -->
+          <div class="space-y-2 pt-1">
+            <div class="flex items-center justify-between text-xs">
+              <label for="zoom-slider" class="text-zinc-300 font-medium">Zoom de l'image</label>
+              <span id="zoom-value" class="font-mono text-zinc-400">100%</span>
+            </div>
+            <input id="zoom-slider" type="range" min="100" max="400" step="1" value="100" class="w-full cursor-pointer">
+            <p class="text-[11px] text-zinc-500">
+              Astuce : glissez directement la photo dans l'aperçu (souris ou doigt) pour ajuster le cadrage.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Texte du bandeau -->
+        <div class="bg-zinc-900/70 border border-zinc-800/90 rounded-2xl p-5 space-y-4">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            3. Texte du bandeau (20 mm)
+          </h2>
+
+          <!-- Zone de texte multi-lignes -->
+          <div>
+            <label for="text-input" class="sr-only">Texte du bandeau</label>
+            <textarea
+              id="text-input"
+              rows="3"
+              placeholder="Saisissez votre texte (plusieurs lignes autorisées)..."
+              class="w-full rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 focus:ring-1 focus:ring-zinc-500 text-zinc-100 placeholder-zinc-500 text-sm px-3.5 py-2.5 outline-none resize-y transition-colors"
+            >Souvenir précieux</textarea>
+          </div>
+
+          <!-- Choix de police & couleur -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2 space-y-1.5">
+              <label for="font-select" class="text-xs text-zinc-300 font-medium block">Police</label>
+              <select
+                id="font-select"
+                class="w-full rounded-xl bg-zinc-950 border border-zinc-800 focus:border-zinc-500 text-zinc-100 text-sm px-3 py-2 outline-none cursor-pointer"
+              >
+                <option value="sans">Sans-serif moderne (Inter)</option>
+                <option value="serif">Serif classique (Playfair)</option>
+                <option value="script">Manuscrite / Script (Caveat)</option>
+                <option value="mono">Monospace (JetBrains)</option>
+              </select>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="color-picker" class="text-xs text-zinc-300 font-medium block">Couleur</label>
+              <div class="flex items-center gap-2 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 py-1.5">
+                <input id="color-picker" type="color" value="#18181b" class="w-7 h-7 rounded cursor-pointer bg-transparent border-0 p-0">
+                <span id="color-hex" class="text-xs font-mono text-zinc-300 uppercase">#18181B</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Taille de police & Alignement -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 items-center">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs">
+                <label for="font-size-slider" class="text-zinc-300 font-medium">Taille du texte</label>
+                <span id="font-size-value" class="font-mono text-zinc-400">20 px</span>
+              </div>
+              <input id="font-size-slider" type="range" min="8" max="42" step="1" value="16" class="w-full cursor-pointer">
+            </div>
+
+            <div class="space-y-1.5">
+              <span class="text-xs text-zinc-300 font-medium block">Alignement</span>
+              <div class="grid grid-cols-3 gap-1 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+                <button type="button" data-align="left" class="align-btn py-1.5 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer" title="Aligner à gauche">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/>
+                  </svg>
+                </button>
+                <button type="button" data-align="center" class="align-btn py-1.5 rounded-lg flex items-center justify-center bg-zinc-800 text-zinc-50 transition-colors cursor-pointer" title="Centrer">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/>
+                  </svg>
+                </button>
+                <button type="button" data-align="right" class="align-btn py-1.5 rounded-lg flex items-center justify-center text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer" title="Aligner à droite">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Actions : Export 300 DPI, Impression 1:1 & Réinitialisation -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button
+            id="btn-export"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-zinc-100 hover:bg-white text-zinc-950 font-semibold text-sm shadow-lg shadow-black/30 transition-all cursor-pointer active:scale-[0.99]"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Exporter PNG (300 DPI)
+          </button>
+
+          <button
+            id="btn-print"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl bg-zinc-800 hover:bg-zinc-700 text-zinc-100 border border-zinc-700 font-semibold text-sm transition-all cursor-pointer active:scale-[0.99]"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 6 2 18 2 18 9"/>
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+              <rect x="6" y="14" width="12" height="8"/>
+            </svg>
+            Imprimer (échelle 1:1)
+          </button>
+        </div>
+
+        <p id="export-info" class="text-[11px] font-mono text-zinc-500 text-center">
+          Résolution de sortie : 531 × 815 px (45 × 69 mm à 300 DPI)
+        </p>
+
+      </section>
+    </main>
+  </div>
+
+  <!-- Conteneur dédié à l'impression 1:1 -->
+  <div id="print-container">
+    <img id="print-image" alt="Cadre photo prêt à imprimer">
+  </div>
+
+  <!-- Notification discrète (remplace alert()) -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-zinc-100 text-zinc-950 text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-200 translate-y-2"
+  ></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ============================================================
+      // CONSTANTES PHYSIQUES (en mm) ET CONVERSION 300 DPI
+      // ============================================================
+      const MM_WIDTH = 45;
+      const MM_TOTAL_HEIGHT = 69;
+      const MM_BAND = 20;
+      const MM_IMG_HEIGHT = 49; // 49 + 20 = 69 mm strictement
+      const DPI = 300;
+      const MM_TO_PX_300 = DPI / 25.4; // ~11.8110236 px/mm
+
+      // Largeur d'affichage de l'aperçu à l'écran (en px CSS)
+      const PREVIEW_WIDTH_PX = 240;
+
+      // Correspondance polices CSS
+      const FONT_MAP = {
+        sans: { css: '"Inter", sans-serif', canvas: 'Inter, sans-serif' },
+        serif: { css: '"Playfair Display", serif', canvas: '"Playfair Display", Georgia, serif' },
+        script: { css: '"Caveat", cursive', canvas: 'Caveat, cursive' },
+        mono: { css: '"JetBrains Mono", monospace', canvas: '"JetBrains Mono", monospace' }
+      };
+
+      // ============================================================
+      // ÉTAT DE L'APPLICATION
+      // ============================================================
+      const state = {
+        cornerRadiusMM: 3,       // rayon des 4 coins en mm (0 à 8 mm)
+        imageSrc: null,
+        imageEl: null,
+        imageName: '',
+        zoom: 1,                 // 1.0 à 4.0
+        offsetX: 0,              // décalage en px (dans le repère preview)
+        offsetY: 0,
+        text: 'Souvenir précieux',
+        fontKey: 'sans',
+        fontSize: 16,            // taille dans l'aperçu (px)
+        align: 'center',
+        color: '#18181b',
+        showGuides: true
+      };
+
+      // ============================================================
+      // RÉFÉRENCES DOM
+      // ============================================================
+      const frameWrapper = document.getElementById('frame-wrapper');
+      const imageZone = document.getElementById('image-zone');
+      const previewImg = document.getElementById('preview-img');
+      const emptyState = document.getElementById('empty-state');
+      const dragHint = document.getElementById('drag-hint');
+      const bandeauZone = document.getElementById('bandeau-zone');
+      const previewText = document.getElementById('preview-text');
+
+      const badgeDimensions = document.getElementById('badge-dimensions');
+      const exportInfo = document.getElementById('export-info');
+      const guideWidth = document.getElementById('guide-width');
+      const guideHeightTotal = document.getElementById('guide-height-total');
+      const guideHeightParts = document.getElementById('guide-height-parts');
+      const guidePartImg = document.getElementById('guide-part-img');
+      const guidePartBand = document.getElementById('guide-part-band');
+      const labelHeightTotal = document.getElementById('label-height-total');
+      const labelPartImg = document.getElementById('label-part-img');
+      const mobileTotalH = document.getElementById('mobile-total-h');
+      const mobileImgH = document.getElementById('mobile-img-h');
+      const toggleGuides = document.getElementById('toggle-guides');
+
+      const radiusSlider = document.getElementById('radius-slider');
+      const radiusValue = document.getElementById('radius-value');
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('file-input');
+      const btnUpload = document.getElementById('btn-upload');
+      const fileNameLabel = document.getElementById('file-name');
+      const btnCenterImg = document.getElementById('btn-center-img');
+
+      const zoomSlider = document.getElementById('zoom-slider');
+      const zoomValue = document.getElementById('zoom-value');
+
+      const textInput = document.getElementById('text-input');
+      const fontSelect = document.getElementById('font-select');
+      const colorPicker = document.getElementById('color-picker');
+      const colorHex = document.getElementById('color-hex');
+      const fontSizeSlider = document.getElementById('font-size-slider');
+      const fontSizeValue = document.getElementById('font-size-value');
+      const alignBtns = document.querySelectorAll('.align-btn');
+
+      const btnExport = document.getElementById('btn-export');
+      const btnPrint = document.getElementById('btn-print');
+      const btnResetTop = document.getElementById('btn-reset-top');
+
+      const printImage = document.getElementById('print-image');
+      const toastEl = document.getElementById('toast');
+
+      // ============================================================
+      // UTILITAIRES
+      // ============================================================
+      let toastTimer = null;
+      function showToast(message) {
+        toastEl.textContent = message;
+        toastEl.classList.remove('opacity-0', 'translate-y-2');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+          toastEl.classList.add('opacity-0', 'translate-y-2');
+        }, 2400);
+      }
+
+      function getDimensionsMM() {
+        return {
+          width: MM_WIDTH,
+          totalHeight: MM_TOTAL_HEIGHT,
+          imgHeight: MM_IMG_HEIGHT,
+          bandHeight: MM_BAND
+        };
+      }
+
+      function getPreviewDimensionsPX() {
+        const mm = getDimensionsMM();
+        const scale = PREVIEW_WIDTH_PX / mm.width;
+        return {
+          width: PREVIEW_WIDTH_PX,
+          totalHeight: mm.totalHeight * scale,
+          imgHeight: mm.imgHeight * scale,
+          bandHeight: mm.bandHeight * scale,
+          scale
+        };
+      }
+
+      // Calcul de la taille de base ("object-fit: cover") de l'image dans la zone aperçu
+      function getCoverMetrics(imgW, imgH, boxW, boxH, zoom) {
+        const boxRatio = boxW / boxH;
+        const imgRatio = imgW / imgH;
+        let baseW, baseH;
+        if (imgRatio > boxRatio) {
+          baseH = boxH;
+          baseW = boxH * imgRatio;
+        } else {
+          baseW = boxW;
+          baseH = boxW / imgRatio;
+        }
+        return {
+          drawW: baseW * zoom,
+          drawH: baseH * zoom
+        };
+      }
+
+      // Limiter le déplacement pour ne pas créer de bord blanc involontaire
+      function clampOffsets() {
+        if (!state.imageEl) {
+          state.offsetX = 0;
+          state.offsetY = 0;
+          return;
+        }
+        const px = getPreviewDimensionsPX();
+        const { drawW, drawH } = getCoverMetrics(
+          state.imageEl.naturalWidth,
+          state.imageEl.naturalHeight,
+          px.width,
+          px.imgHeight,
+          state.zoom
+        );
+        const maxX = Math.max(0, (drawW - px.width) / 2);
+        const maxY = Math.max(0, (drawH - px.imgHeight) / 2);
+        state.offsetX = Math.min(maxX, Math.max(-maxX, state.offsetX));
+        state.offsetY = Math.min(maxY, Math.max(-maxY, state.offsetY));
+      }
+
+      // ============================================================
+      // MISE À JOUR DE L'APERÇU
+      // ============================================================
+      function updatePreviewLayout() {
+        const mm = getDimensionsMM();
+        const px = getPreviewDimensionsPX();
+
+        frameWrapper.style.width = `${px.width}px`;
+        frameWrapper.style.height = `${px.totalHeight}px`;
+        frameWrapper.style.borderRadius = `${state.cornerRadiusMM * px.scale}px`;
+        bandeauZone.style.height = `${px.bandHeight}px`;
+
+        // Mise à jour des cotes
+        guideWidth.style.width = `${px.width}px`;
+        guideHeightTotal.style.height = `${px.totalHeight}px`;
+        guideHeightParts.style.height = `${px.totalHeight}px`;
+        guidePartImg.style.height = `${px.imgHeight}px`;
+        guidePartBand.style.height = `${px.bandHeight}px`;
+
+        labelHeightTotal.textContent = `${mm.totalHeight} mm`;
+        labelPartImg.textContent = `${mm.imgHeight} mm`;
+        mobileTotalH.textContent = `${mm.totalHeight}`;
+        mobileImgH.textContent = `${mm.imgHeight}`;
+
+        badgeDimensions.textContent = `Total : 45 × ${mm.totalHeight} mm (image 45 × ${mm.imgHeight} mm)`;
+
+        const outW = Math.round(mm.width * MM_TO_PX_300);
+        const outH = Math.round(mm.totalHeight * MM_TO_PX_300);
+        exportInfo.textContent = `Résolution de sortie : ${outW} × ${outH} px (${mm.width} × ${mm.totalHeight} mm à 300 DPI)`;
+
+        // Visibilité des cotes
+        const guidesOpacity = state.showGuides ? '1' : '0';
+        guideWidth.style.opacity = guidesOpacity;
+        guideHeightTotal.style.opacity = guidesOpacity;
+        guideHeightParts.style.opacity = guidesOpacity;
+
+        updatePreviewImage();
+      }
+
+      function updatePreviewImage() {
+        if (!state.imageEl) {
+          previewImg.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          dragHint.classList.add('hidden');
+          return;
+        }
+        clampOffsets();
+        const px = getPreviewDimensionsPX();
+        const { drawW, drawH } = getCoverMetrics(
+          state.imageEl.naturalWidth,
+          state.imageEl.naturalHeight,
+          px.width,
+          px.imgHeight,
+          state.zoom
+        );
+
+        previewImg.classList.remove('hidden');
+        emptyState.classList.add('hidden');
+        dragHint.classList.remove('hidden');
+
+        previewImg.style.width = `${drawW}px`;
+        previewImg.style.height = `${drawH}px`;
+        previewImg.style.left = `${(px.width - drawW) / 2 + state.offsetX}px`;
+        previewImg.style.top = `${(px.imgHeight - drawH) / 2 + state.offsetY}px`;
+      }
+
+      function updatePreviewText() {
+        previewText.textContent = state.text;
+        previewText.style.fontFamily = FONT_MAP[state.fontKey].css;
+        previewText.style.fontSize = `${state.fontSize}px`;
+        previewText.style.textAlign = state.align;
+        previewText.style.color = state.color;
+
+        alignBtns.forEach((btn) => {
+          if (btn.dataset.align === state.align) {
+            btn.classList.add('bg-zinc-800', 'text-zinc-50');
+            btn.classList.remove('text-zinc-400');
+          } else {
+            btn.classList.remove('bg-zinc-800', 'text-zinc-50');
+            btn.classList.add('text-zinc-400');
+          }
+        });
+      }
+
+      // ============================================================
+      // CHARGEMENT D'IMAGE (Bouton + Drag & Drop)
+      // ============================================================
+      function handleFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Veuillez sélectionner un fichier image valide.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            state.imageSrc = e.target.result;
+            state.imageEl = img;
+            state.imageName = file.name;
+            state.zoom = 1;
+            state.offsetX = 0;
+            state.offsetY = 0;
+
+            previewImg.src = state.imageSrc;
+            zoomSlider.value = '100';
+            zoomValue.textContent = '100%';
+            fileNameLabel.textContent = file.name;
+
+            updatePreviewImage();
+            showToast('Image chargée avec succès.');
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      btnUpload.addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+      });
+
+      dropzone.addEventListener('click', () => fileInput.click());
+
+      imageZone.addEventListener('click', (e) => {
+        // Évite le double déclenchement si le clic vient déjà du <label for="file-input">
+        if (!state.imageEl && !e.target.closest('label[for="file-input"]')) {
+          fileInput.click();
+        }
+      });
+
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleFile(e.target.files[0]);
+        }
+      });
+
+      // Drag & Drop sur la dropzone et directement sur l'aperçu
+      [dropzone, imageZone].forEach((el) => {
+        el.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          dropzone.classList.add('border-zinc-300', 'bg-zinc-900');
+        });
+        el.addEventListener('dragleave', () => {
+          dropzone.classList.remove('border-zinc-300', 'bg-zinc-900');
+        });
+        el.addEventListener('drop', (e) => {
+          e.preventDefault();
+          dropzone.classList.remove('border-zinc-300', 'bg-zinc-900');
+          if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleFile(e.dataTransfer.files[0]);
+          }
+        });
+      });
+
+      // ============================================================
+      // RECADRAGE PAR GLISSEMENT (Souris & Tactile)
+      // ============================================================
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let startOffsetX = 0;
+      let startOffsetY = 0;
+
+      function startDrag(clientX, clientY) {
+        if (!state.imageEl) return;
+        isDragging = true;
+        startX = clientX;
+        startY = clientY;
+        startOffsetX = state.offsetX;
+        startOffsetY = state.offsetY;
+      }
+
+      function moveDrag(clientX, clientY) {
+        if (!isDragging || !state.imageEl) return;
+        state.offsetX = startOffsetX + (clientX - startX);
+        state.offsetY = startOffsetY + (clientY - startY);
+        updatePreviewImage();
+      }
+
+      function endDrag() {
+        isDragging = false;
+      }
+
+      imageZone.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        startDrag(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => moveDrag(e.clientX, e.clientY));
+      window.addEventListener('mouseup', endDrag);
+
+      imageZone.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1 && state.imageEl) {
+          startDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: true });
+      window.addEventListener('touchmove', (e) => {
+        if (isDragging && e.touches.length === 1) {
+          e.preventDefault();
+          moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+        }
+      }, { passive: false });
+      window.addEventListener('touchend', endDrag);
+
+      // ============================================================
+      // RENDU HAUTE RÉSOLUTION 300 DPI SUR CANVAS
+      // ============================================================
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const paragraphs = text.split('\n');
+        const lines = [];
+        paragraphs.forEach((paragraph) => {
+          const words = paragraph.split(' ');
+          let currentLine = '';
+          words.forEach((word) => {
+            const testLine = currentLine ? `${currentLine} ${word}` : word;
+            if (ctx.measureText(testLine).width > maxWidth && currentLine) {
+              lines.push(currentLine);
+              currentLine = word;
+            } else {
+              currentLine = testLine;
+            }
+          });
+          lines.push(currentLine);
+        });
+        return lines;
+      }
+
+      // Trace un rectangle aux 4 coins arrondis sur un contexte Canvas
+      function traceRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.max(0, Math.min(r, w / 2, h / 2));
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + w - radius, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + radius);
+        ctx.lineTo(x + w, y + h - radius);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - radius, y + h);
+        ctx.lineTo(x + radius, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      function renderHighResCanvas() {
+        const mm = getDimensionsMM();
+        const pxPreview = getPreviewDimensionsPX();
+
+        const outW = Math.round(mm.width * MM_TO_PX_300);
+        const outH = Math.round(mm.totalHeight * MM_TO_PX_300);
+        const outImgH = Math.round(mm.imgHeight * MM_TO_PX_300);
+        const outBandH = outH - outImgH;
+        const outRadius = state.cornerRadiusMM * MM_TO_PX_300;
+        const ratio = outW / pxPreview.width; // facteur d'échelle aperçu -> 300 DPI
+
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+
+        // Découpe aux 4 coins arrondis (l'extérieur reste transparent en PNG)
+        ctx.save();
+        traceRoundedRect(ctx, 0, 0, outW, outH, outRadius);
+        ctx.clip();
+
+        // Fond blanc global à l'intérieur des coins arrondis
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+
+        // Dessin de l'image recadrée dans la zone supérieure
+        if (state.imageEl) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, outW, outImgH);
+          ctx.clip();
+
+          const { drawW, drawH } = getCoverMetrics(
+            state.imageEl.naturalWidth,
+            state.imageEl.naturalHeight,
+            pxPreview.width,
+            pxPreview.imgHeight,
+            state.zoom
+          );
+
+          const drawWHi = drawW * ratio;
+          const drawHHi = drawH * ratio;
+          const drawXHi = ((pxPreview.width - drawW) / 2 + state.offsetX) * ratio;
+          const drawYHi = ((pxPreview.imgHeight - drawH) / 2 + state.offsetY) * ratio;
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(state.imageEl, drawXHi, drawYHi, drawWHi, drawHHi);
+          ctx.restore();
+        } else {
+          ctx.fillStyle = '#f4f4f5';
+          ctx.fillRect(0, 0, outW, outImgH);
+        }
+
+        // Zone bandeau blanc
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, outImgH, outW, outBandH);
+
+        // Dessin du texte multi-lignes dans le bandeau
+        if (state.text && state.text.trim().length > 0) {
+          const padX = 12 * ratio; // identique à px-3 en aperçu
+          const maxTextWidth = outW - padX * 2;
+          const fontSizeHi = state.fontSize * ratio;
+          const lineHeight = fontSizeHi * 1.25;
+
+          ctx.fillStyle = state.color;
+          ctx.font = `500 ${fontSizeHi}px ${FONT_MAP[state.fontKey].canvas}`;
+          ctx.textBaseline = 'middle';
+
+          let textX = outW / 2;
+          if (state.align === 'left') {
+            ctx.textAlign = 'left';
+            textX = padX;
+          } else if (state.align === 'right') {
+            ctx.textAlign = 'right';
+            textX = outW - padX;
+          } else {
+            ctx.textAlign = 'center';
+            textX = outW / 2;
+          }
+
+          const lines = wrapCanvasText(ctx, state.text, maxTextWidth);
+          const totalTextH = lines.length * lineHeight;
+          const startY = outImgH + (outBandH - totalTextH) / 2 + lineHeight / 2;
+
+          lines.forEach((line, idx) => {
+            ctx.fillText(line, textX, startY + idx * lineHeight);
+          });
+        }
+
+        ctx.restore();
+        return canvas;
+      }
+
+      // ============================================================
+      // ÉVÉNEMENTS CONTRÔLES
+      // ============================================================
+      radiusSlider.addEventListener('input', (e) => {
+        state.cornerRadiusMM = parseFloat(e.target.value);
+        radiusValue.textContent = `${state.cornerRadiusMM.toFixed(1)} mm`;
+        updatePreviewLayout();
+      });
+
+      toggleGuides.addEventListener('change', (e) => {
+        state.showGuides = e.target.checked;
+        updatePreviewLayout();
+      });
+
+      zoomSlider.addEventListener('input', (e) => {
+        state.zoom = parseInt(e.target.value, 10) / 100;
+        zoomValue.textContent = `${e.target.value}%`;
+        updatePreviewImage();
+      });
+
+      btnCenterImg.addEventListener('click', () => {
+        state.offsetX = 0;
+        state.offsetY = 0;
+        updatePreviewImage();
+      });
+
+      textInput.addEventListener('input', (e) => {
+        state.text = e.target.value;
+        updatePreviewText();
+      });
+
+      fontSelect.addEventListener('change', (e) => {
+        state.fontKey = e.target.value;
+        updatePreviewText();
+      });
+
+      colorPicker.addEventListener('input', (e) => {
+        state.color = e.target.value;
+        colorHex.textContent = e.target.value.toUpperCase();
+        updatePreviewText();
+      });
+
+      fontSizeSlider.addEventListener('input', (e) => {
+        state.fontSize = parseInt(e.target.value, 10);
+        fontSizeValue.textContent = `${state.fontSize} px`;
+        updatePreviewText();
+      });
+
+      alignBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.align = btn.dataset.align;
+          updatePreviewText();
+        });
+      });
+
+      // Export PNG 300 DPI
+      btnExport.addEventListener('click', async () => {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const mm = getDimensionsMM();
+        const canvas = renderHighResCanvas();
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            showToast('Erreur lors de la génération du PNG.');
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `cadre-${mm.width}x${mm.totalHeight}mm-300dpi.png`;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(`Exporté en ${canvas.width} × ${canvas.height} px (300 DPI).`);
+        }, 'image/png');
+      });
+
+      // Impression 1:1
+      btnPrint.addEventListener('click', async () => {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const canvas = renderHighResCanvas();
+        printImage.src = canvas.toDataURL('image/png');
+        // Laisser un court instant à l'image pour se charger avant d'ouvrir la boîte d'impression
+        setTimeout(() => {
+          window.print();
+        }, 120);
+      });
+
+      // Réinitialisation complète
+      btnResetTop.addEventListener('click', () => {
+        state.cornerRadiusMM = 3;
+        state.imageSrc = null;
+        state.imageEl = null;
+        state.imageName = '';
+        state.zoom = 1;
+        state.offsetX = 0;
+        state.offsetY = 0;
+        state.text = 'Souvenir précieux';
+        state.fontKey = 'sans';
+        state.fontSize = 16;
+        state.align = 'center';
+        state.color = '#18181b';
+        state.showGuides = true;
+
+        fileInput.value = '';
+        previewImg.removeAttribute('src');
+        fileNameLabel.textContent = 'Importer une image';
+        zoomSlider.value = '100';
+        zoomValue.textContent = '100%';
+        textInput.value = state.text;
+        fontSelect.value = state.fontKey;
+        fontSizeSlider.value = '16';
+        fontSizeValue.textContent = '16 px';
+        colorPicker.value = state.color;
+        colorHex.textContent = '#18181B';
+        radiusSlider.value = '3';
+        radiusValue.textContent = '3.0 mm';
+        toggleGuides.checked = true;
+
+        updatePreviewLayout();
+        updatePreviewText();
+        showToast('Tous les réglages ont été réinitialisés.');
+      });
+
+      // Initialisation
+      updatePreviewLayout();
+      updatePreviewText();
+    })();
+  </script>
+</body>
+</html>
